@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hielo A Mariña · Hielo en cubitos para tu negocio</title>
+<meta name="description" content="Hielo A Mariña: hielo en cubitos para bares y comercios. Precios por bolsa y pedidos por WhatsApp.">
+<style>
+  :root{
+    --marino:#08263d; --cian:#9aeaf7; --cian2:#0aa5c0; --azul:#1a7fa0;
+    --claro:#e8f9ff; --texto:#08263d; --verde:#25d366; --verde2:#1da851;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--texto);background:#fff;line-height:1.5}
+
+  header.hero{background:var(--marino);color:#fff;padding:56px 20px 64px}
+  .wrap{max-width:900px;margin:0 auto}
+  .marca{display:flex;align-items:center;gap:14px;margin-bottom:38px}
+  .marca svg{width:54px;height:54px;flex:none}
+  .marca .nombre{font-size:1.9rem;font-weight:800;letter-spacing:.5px;line-height:1}
+  .marca .tag{color:var(--cian);font-weight:700;font-size:.82rem;letter-spacing:.5px;margin-top:4px;text-transform:uppercase}
+  h1{font-size:clamp(2.2rem,7vw,3.8rem);line-height:1.1;font-weight:800}
+  h1 span{color:var(--cian);display:block}
+  .hero p.sub{margin-top:14px;font-size:1.15rem}
+  .bolsas{margin-top:34px;display:flex;align-items:center;gap:30px;flex-wrap:wrap}
+  .bolsas small{color:var(--cian);font-weight:700;letter-spacing:.5px;text-transform:uppercase;display:block}
+  .bolsas strong{font-size:1.6rem}
+  .btn{
+    display:inline-block;background:var(--verde);color:#fff;text-decoration:none;font-weight:700;
+    padding:14px 28px;border-radius:999px;border:0;font-size:1.05rem;cursor:pointer;transition:.2s
+  }
+  .btn:hover{background:var(--verde2)}
+
+  main{padding:48px 20px 70px}
+  h2{font-size:clamp(1.8rem,5vw,2.6rem);font-weight:800}
+  .sin-iva{color:var(--azul);font-weight:700;margin:6px 0 26px}
+
+  .fila-precio{
+    display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+    background:var(--claro);border-left:8px solid var(--cian2);padding:26px 28px;margin-bottom:18px
+  }
+  .fila-precio .kg{font-size:2rem;font-weight:800}
+  .fila-precio .precio{font-size:2rem;font-weight:800}
+  .fila-precio .kg.largo{font-size:1.45rem;line-height:1.25}
+  .fila-precio .kg small{display:block;font-size:.95rem;font-weight:600;color:var(--azul);margin-top:2px}
+  .selector{display:flex;align-items:center;gap:10px}
+  .selector .etq{font-size:.85rem;font-weight:700;color:var(--azul);text-transform:uppercase;letter-spacing:.4px;margin-right:4px}
+  .selector button{
+    width:42px;height:42px;border-radius:50%;border:2px solid var(--cian2);background:#fff;color:var(--cian2);
+    font-size:1.5rem;font-weight:700;cursor:pointer;line-height:1;transition:.15s
+  }
+  .selector button:hover{background:var(--cian2);color:#fff}
+  .selector input{
+    width:62px;height:42px;text-align:center;font-size:1.15rem;font-weight:700;border:2px solid #bfe6ef;
+    border-radius:10px;background:#fff;color:var(--texto);font-family:inherit
+  }
+  .grupo-der{display:flex;align-items:center;gap:26px;flex-wrap:wrap}
+
+  .divisor{border:0;border-top:5px solid var(--cian2);margin:42px 0 30px}
+  h3.pedidos{font-size:1.1rem;font-weight:800;letter-spacing:.5px;text-transform:uppercase;margin-bottom:6px}
+  .sub2{color:#4a6a7c;margin-bottom:20px}
+
+  .contacto{font-size:1.1rem;margin-bottom:6px}
+  .contacto a{color:var(--azul);font-weight:800;text-decoration:none}
+  .contacto a.llamar{background:var(--claro);border:2px solid var(--cian2);padding:6px 14px;border-radius:999px;display:inline-block;margin-top:6px}
+  form{max-width:620px}
+  label{display:block;font-weight:700;margin:16px 0 6px;font-size:.95rem}
+  input.campo{
+    width:100%;padding:13px 14px;border:2px solid #bfe6ef;border-radius:10px;font-size:1rem;
+    font-family:inherit;background:#fbfeff
+  }
+  input.campo:focus{outline:none;border-color:var(--cian2)}
+  .dos{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:560px){.dos{grid-template-columns:1fr}.fila-precio{padding:22px 18px}}
+
+  .resumen{
+    margin-top:24px;background:var(--marino);color:#fff;border-radius:12px;padding:18px 22px;
+    display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap
+  }
+  .resumen .det{font-size:.95rem;color:var(--cian)}
+  .resumen .tot{font-size:1.6rem;font-weight:800}
+  form .btn{width:100%;margin-top:20px}
+  .nota{font-size:.85rem;color:#4a6a7c;margin-top:10px}
+  .error{color:#c0392b;font-weight:600;margin-top:12px;display:none}
+
+  footer{background:var(--marino);color:#b9d9e6;text-align:center;padding:26px 16px;font-size:.92rem}
+  footer strong{color:#fff}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="marca">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <polygon points="32,4 58,18 32,32 6,18" fill="#a6eefa"/>
+        <polygon points="6,18 32,32 32,60 6,46" fill="#20aac4"/>
+        <polygon points="58,18 32,32 32,60 58,46" fill="#0b7fa0"/>
+      </svg>
+      <div>
+        <div class="nombre">HIELO A MARIÑA</div>
+        <div class="tag">Hielo, refrescos y cerveza para hostelería y viviendas</div>
+      </div>
+    </div>
+    <h1>Hielo en cubitos y cerveza <span>para tu negocio y tu vivienda</span></h1>
+    <p class="sub">Precios para bares, comercios y viviendas</p>
+    <div class="bolsas">
+      <div><small>Bolsas de</small><strong>2 / 3 / 5 kg</strong></div>
+      <a class="btn" href="#tarifa">Ver tarifa y pedir</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <section id="tarifa">
+      <h2>Tarifa profesional</h2>
+      <p class="sin-iva">Precio por bolsa · con IVA</p>
+      <div id="listaPrecios"></div>
+    </section>
+
+    <section id="cerveza" style="margin-top:46px">
+      <h2>Cerveza</h2>
+      <p class="sin-iva">Precio por caja · con IVA</p>
+      <div id="listaCerveza"></div>
+    </section>
+
+    <hr class="divisor">
+
+    <section id="pedido">
+      <h3 class="pedidos">Pedidos y consultas</h3>
+      <p class="sub2">Elige arriba cuántas bolsas o cajas quieres, rellena tus datos y te abrimos WhatsApp con el pedido listo.</p>
+      <p class="contacto">Tel. / WhatsApp: <a href="tel:+34624292895">624 292 895</a> &nbsp;·&nbsp; <a class="llamar" href="tel:+34624292895">📞 Llamar ahora</a></p>
+      <form id="formPedido" novalidate>
+        <div class="dos">
+          <div>
+            <label for="nombre">Nombre</label>
+            <input class="campo" id="nombre" type="text" required autocomplete="given-name" placeholder="Tu nombre">
+          </div>
+          <div>
+            <label for="apellidos">Apellidos</label>
+            <input class="campo" id="apellidos" type="text" required autocomplete="family-name" placeholder="Tus apellidos">
+          </div>
+        </div>
+        <label for="dni">DNI / NIE <span style="font-weight:600;color:var(--azul)">(obligatorio para saber que se le está entregando a la persona correcta)</span></label>
+        <input class="campo" id="dni" type="text" required maxlength="9" autocomplete="off" placeholder="12345678A" style="text-transform:uppercase">
+        <label for="direccion">Dirección de entrega</label>
+        <input class="campo" id="direccion" type="text" required autocomplete="street-address" placeholder="Calle, número, localidad">
+
+        <div class="resumen">
+          <div class="det" id="detalle">Aún no has elegido bolsas</div>
+          <div class="tot" id="total">0,00 €</div>
+        </div>
+
+        <button class="btn" type="submit">📲 Enviar pedido por WhatsApp</button>
+        <p class="error" id="error"></p>
+        <p class="nota">Precios con IVA. Al pulsar se abrirá WhatsApp con tu pedido; solo tienes que enviarlo.</p>
+      </form>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <p><strong>Hielo A Mariña</strong> · Pedidos y consultas: <a href="tel:+34624292895" style="color:#fff">624 292 895</a> (llamadas y WhatsApp)</p>
+  <p>© <span id="anio"></span> Hielo A Mariña. Todos los derechos reservados.</p>
+</footer>
+
+<script>
+  /* ====== EDITA AQUÍ ====== */
+  // Número de WhatsApp con prefijo de país, sin + ni espacios (España = 34)
+  const WHATSAPP = "34624292895";
+
+  // Hielo en cubitos: kg de cada bolsa y precio por bolsa (con IVA)
+  const HIELO = [
+    { kg: 2, precio: 0.84 },
+    { kg: 3, precio: 1.21 },
+    { kg: 5, precio: 1.81 }
+  ];
+
+  // Cerveza: precio por caja (con IVA)
+  const CERVEZA = [
+    { nombre: "Caja de 24 botellines Estrella Galicia", detalle: "Botellín de 250 ml", precio: 21.84 }
+  ];
+  /* ======================== */
+
+  const ITEMS = [
+    ...HIELO.map(p => ({
+      lista: "listaPrecios", titulo: `${p.kg} kg`, detalle: "", largo: false,
+      unidad: "Bolsas", corto: `${p.kg} kg`, linea: `bolsa(s) de hielo de ${p.kg} kg`, por: "bolsa", precio: p.precio
+    })),
+    ...CERVEZA.map(p => ({
+      lista: "listaCerveza", titulo: p.nombre, detalle: p.detalle, largo: true,
+      unidad: "Cajas", corto: "caja 24 Estrella Galicia", linea: `caja(s) de 24 botellines Estrella Galicia 250 ml`, por: "caja", precio: p.precio
+    }))
+  ];
+
+  const eur = n => n.toFixed(2).replace(".", ",") + " €";
+  const cantidades = ITEMS.map(() => 0);
+
+  ITEMS.forEach((p, i) => {
+    document.getElementById(p.lista).insertAdjacentHTML("beforeend", `
+      <div class="fila-precio">
+        <div class="kg${p.largo ? " largo" : ""}">${p.titulo}${p.detalle ? `<small>${p.detalle}</small>` : ""}</div>
+        <div class="grupo-der">
+          <div class="selector">
+            <span class="etq">${p.unidad}</span>
+            <button type="button" data-i="${i}" data-d="-1" aria-label="Quitar uno: ${p.titulo}">−</button>
+            <input type="number" id="cant${i}" min="0" max="999" value="0" inputmode="numeric" aria-label="Cantidad: ${p.titulo}">
+            <button type="button" data-i="${i}" data-d="1" aria-label="Añadir uno: ${p.titulo}">+</button>
+          </div>
+          <div class="precio">${eur(p.precio)}</div>
+        </div>
+      </div>`);
+  });
+
+  function actualizar(){
+    let total = 0, partes = [];
+    ITEMS.forEach((p, i) => {
+      const c = cantidades[i];
+      if (c > 0){ total += c * p.precio; partes.push(`${c} × ${p.corto}`); }
+    });
+    document.getElementById("detalle").textContent = partes.length ? partes.join("  ·  ") : "Aún no has elegido productos";
+    document.getElementById("total").textContent = eur(total);
+    return total;
+  }
+
+  function fijar(i, v){
+    v = Math.max(0, Math.min(999, parseInt(v, 10) || 0));
+    cantidades[i] = v;
+    document.getElementById("cant" + i).value = v;
+    actualizar();
+  }
+
+  ["listaPrecios", "listaCerveza"].forEach(id =>
+    document.getElementById(id).addEventListener("click", e => {
+      const b = e.target.closest("button[data-i]");
+      if (b) fijar(+b.dataset.i, cantidades[+b.dataset.i] + +b.dataset.d);
+    }));
+  ITEMS.forEach((_, i) =>
+    document.getElementById("cant" + i).addEventListener("input", e => fijar(i, e.target.value)));
+
+  document.getElementById("anio").textContent = new Date().getFullYear();
+
+  document.getElementById("formPedido").addEventListener("submit", e => {
+    e.preventDefault();
+    const v = id => document.getElementById(id).value.trim();
+    const err = document.getElementById("error");
+    err.style.display = "none";
+
+    const total = actualizar();
+    if (total <= 0){
+      err.textContent = "Elige al menos un producto en la tarifa.";
+      err.style.display = "block";
+      document.getElementById("tarifa").scrollIntoView();
+      return;
+    }
+    if (!v("nombre") || !v("apellidos") || !v("dni") || !v("direccion")){
+      err.textContent = "Rellena nombre, apellidos, DNI y dirección.";
+      err.style.display = "block";
+      return;
+    }
+    const dni = v("dni").toUpperCase().replace(/[\s-]/g, "");
+    if (!/^([0-9]{8}|[XYZ][0-9]{7})[A-Z]$/.test(dni)){
+      err.textContent = "El DNI/NIE no es válido. Ejemplo: 12345678A.";
+      err.style.display = "block";
+      return;
+    }
+
+    const lineas = ITEMS
+      .map((p, i) => cantidades[i] > 0
+        ? `- ${cantidades[i]} ${p.linea} (${eur(p.precio)}/${p.por})` : null)
+      .filter(Boolean).join("\n");
+
+    const texto =
+`Hola, quiero hacer un pedido a Hielo A Mariña:
+
+${lineas}
+
+Total: ${eur(total)} (con IVA)
+
+Nombre: ${v("nombre")}
+Apellidos: ${v("apellidos")}
+DNI/NIE: ${dni}
+Dirección: ${v("direccion")}`;
+
+    window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto)}`, "_blank");
+  });
+</script>
+</body>
+</html>
